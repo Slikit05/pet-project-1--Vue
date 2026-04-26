@@ -12,6 +12,19 @@
       <span class="stat-value completed">{{ completed }}</span>
       <span class="stat-label">Завершенных</span>
     </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item priority-stat">
+      <span class="stat-value high" :title="`Высокий: ${byPriority?.high || 0}`">🔴 {{ byPriority?.high || 0 }}</span>
+      <span class="stat-label">Высокий</span>
+    </div>
+    <div class="stat-item priority-stat">
+      <span class="stat-value medium" :title="`Средний: ${byPriority?.medium || 0}`">🟡 {{ byPriority?.medium || 0 }}</span>
+      <span class="stat-label">Средний</span>
+    </div>
+    <div class="stat-item priority-stat">
+      <span class="stat-value low" :title="`Низкий: ${byPriority?.low || 0}`">🟢 {{ byPriority?.low || 0 }}</span>
+      <span class="stat-label">Низкий</span>
+    </div>
   </div>
 </template>
 
@@ -28,6 +41,10 @@ defineProps({
   completed: {
     type: Number,
     required: true
+  },
+  byPriority: {
+    type: Object,
+    default: () => ({ high: 0, medium: 0, low: 0 })
   }
 })
 </script>
@@ -41,6 +58,7 @@ defineProps({
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 12px;
   color: white;
+  flex-wrap: wrap;
 }
 
 .stat-item {
@@ -62,9 +80,41 @@ defineProps({
   color: #34d399;
 }
 
+.stat-value.high {
+  color: #fca5a5;
+}
+
+.stat-value.medium {
+  color: #fcd34d;
+}
+
+.stat-value.low {
+  color: #86efac;
+}
+
 .stat-label {
   font-size: 14px;
   opacity: 0.9;
   margin-top: 4px;
+}
+
+.stat-divider {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 8px;
+}
+
+.priority-stat .stat-value {
+  font-size: 20px;
+}
+
+@media (max-width: 640px) {
+  .stat-divider {
+    display: none;
+  }
+  
+  .priority-stat {
+    display: none;
+  }
 }
 </style>
