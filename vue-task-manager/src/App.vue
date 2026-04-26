@@ -76,7 +76,7 @@ const isLoading = computed(() => taskStore.isLoading)
       </ul>
       
       <button 
-        v-if="tasks.length > 0"
+        v-if="taskStore.tasks.length > 0"
         @click="taskStore.syncWithBackend" 
         class="sync-btn"
         :disabled="isLoading"
